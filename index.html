@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#343b49">
-  <title>Weather — прогноз погоды</title>
+  <title>Weather — Forecast</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,26 +13,26 @@
 </head>
 <body>
   <main class="weather-app">
-    <section class="weather-card" aria-label="Прогноз погоды">
+    <section class="weather-card" aria-label="Weather forecast">
       <div class="hero">
         <div class="hero-shade"></div>
         <div class="hero-top">
-          <p class="weekday" id="weekday">Загрузка...</p>
+          <p class="weekday" id="weekday">Loading...</p>
           <p class="date" id="date">—</p>
           <p class="location"><span class="pin">⌖</span><span id="location">Bishkek, KG</span></p>
         </div>
         <div class="current-weather">
           <div class="weather-icon" id="currentIcon">☀</div>
           <div class="temperature"><span id="temperature">--</span><span class="degree">°C</span></div>
-          <p class="condition" id="condition">Загружаем погоду</p>
+          <p class="condition" id="condition">Loading weather</p>
         </div>
       </div>
 
       <div class="details">
         <div class="metrics">
-          <div class="metric"><span>ОСАДКИ</span><strong id="precipitation">—</strong></div>
-          <div class="metric"><span>ВЛАЖНОСТЬ</span><strong id="humidity">—</strong></div>
-          <div class="metric"><span>ВЕТЕР</span><strong id="wind">—</strong></div>
+          <div class="metric"><span>PRECIPITATION</span><strong id="precipitation">—</strong></div>
+          <div class="metric"><span>HUMIDITY</span><strong id="humidity">—</strong></div>
+          <div class="metric"><span>WIND</span><strong id="wind">—</strong></div>
         </div>
 
         <div class="forecast" id="forecast">
@@ -44,13 +44,13 @@
 
         <form class="search" id="searchForm">
           <span class="search-pin">⌖</span>
-          <input id="cityInput" type="search" placeholder="Введите город" aria-label="Название города" autocomplete="off">
-          <button type="submit">Найти</button>
+          <input id="cityInput" type="search" placeholder="Enter a city" aria-label="City name" autocomplete="off">
+          <button type="submit">Search</button>
         </form>
-        <p class="status" id="status" role="status">Погода обновляется автоматически</p>
+        <p class="status" id="status" role="status">Weather loads automatically</p>
       </div>
     </section>
-    <footer>Данные прогноза: Open-Meteo</footer>
+    <footer>Forecast data: Open-Meteo</footer>
   </main>
   <script src="script.js"></script>
 </body>
