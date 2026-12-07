@@ -1,17 +1,17 @@
 const $ = (id) => document.getElementById(id);
 
 const weatherCodes = {
-  0: ["Ясно", "☀"], 1: ["Преимущественно ясно", "🌤"], 2: ["Переменная облачность", "⛅"],
-  3: ["Пасмурно", "☁"], 45: ["Туман", "🌫"], 48: ["Изморозь", "🌫"],
-  51: ["Лёгкая морось", "🌦"], 53: ["Морось", "🌦"], 55: ["Сильная морось", "🌧"],
-  61: ["Небольшой дождь", "🌦"], 63: ["Дождь", "🌧"], 65: ["Сильный дождь", "🌧"],
-  71: ["Небольшой снег", "🌨"], 73: ["Снег", "🌨"], 75: ["Сильный снег", "❄"],
-  80: ["Ливень", "🌧"], 81: ["Сильный ливень", "🌧"], 82: ["Очень сильный ливень", "⛈"],
-  95: ["Гроза", "⛈"], 96: ["Гроза с градом", "⛈"], 99: ["Сильная гроза", "⛈"]
+  0: ["Clear", "☀"], 1: ["Mostly clear", "🌤"], 2: ["Partly cloudy", "⛅"],
+  3: ["Overcast", "☁"], 45: ["Fog", "🌫"], 48: ["Rime fog", "🌫"],
+  51: ["Light drizzle", "🌦"], 53: ["Drizzle", "🌦"], 55: ["Heavy drizzle", "🌧"],
+  61: ["Light rain", "🌦"], 63: ["Rain", "🌧"], 65: ["Heavy rain", "🌧"],
+  71: ["Light snow", "🌨"], 73: ["Snow", "🌨"], 75: ["Heavy snow", "❄"],
+  80: ["Light rain showers", "🌧"], 81: ["Moderate rain showers", "🌧"], 82: ["Violent rain showers", "⛈"],
+  95: ["Thunderstorm", "⛈"], 96: ["Thunderstorm with hail", "⛈"], 99: ["Thunderstorm, heavy hail", "⛈"]
 };
 
-const dayNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
-const fullDays = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
+const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const fullDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 function showStatus(message, error = false) {
   $("status").textContent = message;
@@ -19,11 +19,11 @@ function showStatus(message, error = false) {
 }
 
 function formatDate(date) {
-  return new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric" }).format(date);
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(date);
 }
 
 async function loadWeather(latitude, longitude, cityName) {
-  showStatus("Получаем актуальный прогноз...");
+  showStatus("Getting the latest forecast...");
   try {
     const url = new URL("https://api.open-meteo.com/v1/forecast");
     url.search = new URLSearchParams({
@@ -34,10 +34,10 @@ async function loadWeather(latitude, longitude, cityName) {
       forecast_days: "4"
     });
     const response = await fetch(url);
-    if (!response.ok) throw new Error("Не удалось получить данные о погоде");
+    if (!response.ok) throw new Error("Could not get weather data");
     const data = await response.json();
     const current = data.current;
-    const [description, icon] = weatherCodes[current.weather_code] || ["Погода неизвестна", "☁"];
+    const [description, icon] = weatherCodes[current.weather_code] || ["Unknown weather", "☁"];
     const now = new Date();
 
     $("weekday").textContent = fullDays[now.getDay()];
@@ -46,9 +46,9 @@ async function loadWeather(latitude, longitude, cityName) {
     $("currentIcon").textContent = icon;
     $("temperature").textContent = Math.round(current.temperature_2m);
     $("condition").textContent = description;
-    $("precipitation").textContent = `${Math.round(current.precipitation)} мм`;
+    $("precipitation").textContent = `${Math.round(current.precipitation)} mm`;
     $("humidity").textContent = `${current.relative_humidity_2m}%`;
-    $("wind").textContent = `${Math.round(current.wind_speed_10m)} км/ч`;
+    $("wind").textContent = `${Math.round(current.wind_speed_10m)} km/h`;
 
     const forecast = $("forecast");
     forecast.innerHTML = "";
@@ -58,25 +58,26 @@ async function loadWeather(latitude, longitude, cityName) {
       const [, dayIcon] = weatherCodes[code] || ["", "☁"];
       const day = document.createElement("div");
       day.className = `forecast-day${index === 0 ? " active" : ""}`;
-      const label = index === 0 ? "Сегодня" : dayNames[date.getDay()];
+      const label = index === 0 ? "Today" : dayNames[date.getDay()];
       day.innerHTML = `<span class="small-icon">${dayIcon}</span><span>${label}</span><b>${Math.round(data.daily.temperature_2m_max[index])}°C</b>`;
       forecast.appendChild(day);
     });
+    showStatus("Forecast updated");
   } catch (error) {
-    showStatus(error.message || "Ошибка загрузки погоды", true);
+    showStatus(error.message || "Failed to load weather", true);
   }
 }
 
 async function searchCity(city) {
   if (!city.trim()) return;
-  showStatus("Ищем город...");
+  showStatus("Searching for the city...");
   try {
     const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
-    url.search = new URLSearchParams({ name: city.trim(), count: "1", language: "ru", format: "json" });
+    url.search = new URLSearchParams({ name: city.trim(), count: "1", language: "en", format: "json" });
     const response = await fetch(url);
-    if (!response.ok) throw new Error("Ошибка поиска города");
+    if (!response.ok) throw new Error("City search failed");
     const result = await response.json();
-    if (!result.results?.length) throw new Error("Город не найден. Попробуйте другое название.");
+    if (!result.results?.length) throw new Error("City not found. Try another name.");
     const place = result.results[0];
     const location = [place.name, place.country_code].filter(Boolean).join(", ");
     await loadWeather(place.latitude, place.longitude, location);
