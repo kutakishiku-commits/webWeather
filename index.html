@@ -7,7 +7,7 @@
   <title>Weather — Forecast</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="photo_5408832649104663019_w.jpg">
 </head>
@@ -15,42 +15,51 @@
   <main class="weather-app">
     <section class="weather-card" aria-label="Weather forecast">
       <div class="hero">
-        <div class="hero-shade"></div>
         <div class="hero-top">
-          <p class="weekday" id="weekday">Loading...</p>
-          <p class="date" id="date">—</p>
-          <p class="location"><span class="pin">⌖</span><span id="location">Bishkek, KG</span></p>
+          <p class="weekday" id="weekday">Tuesday</p>
+          <p class="date" id="date">20 Jun 2022</p>
+          <p class="location">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2.2"/>
+            </svg>
+            <span id="location">Bishkek, KG</span>
+          </p>
         </div>
+
         <div class="current-weather">
-          <div class="weather-icon" id="currentIcon">☀</div>
-          <div class="temperature"><span id="temperature">--</span><span class="degree">°C</span></div>
-          <p class="condition" id="condition">Loading weather</p>
+          <div class="weather-icon" id="currentIcon" aria-hidden="true"></div>
+          <div class="temperature"><span id="temperature">29</span> <span class="degree">°C</span></div>
+          <p class="condition" id="condition">Sunny</p>
         </div>
       </div>
 
       <div class="details">
         <div class="metrics">
-          <div class="metric"><span>PRECIPITATION</span><strong id="precipitation">—</strong></div>
-          <div class="metric"><span>HUMIDITY</span><strong id="humidity">—</strong></div>
-          <div class="metric"><span>WIND</span><strong id="wind">—</strong></div>
+          <div class="metric"><span>PRECIPITATION</span><strong id="precipitation">0%</strong></div>
+          <div class="metric"><span>HUMIDITY</span><strong id="humidity">42%</strong></div>
+          <div class="metric"><span>WIND</span><strong id="wind">3 km/h</strong></div>
         </div>
 
-        <div class="forecast" id="forecast">
-          <div class="forecast-day active"><span class="small-icon">☀</span><span>...</span><b>—°</b></div>
-          <div class="forecast-day"><span class="small-icon">☁</span><span>...</span><b>—°</b></div>
-          <div class="forecast-day"><span class="small-icon">☂</span><span>...</span><b>—°</b></div>
-          <div class="forecast-day"><span class="small-icon">☀</span><span>...</span><b>—°</b></div>
-        </div>
+        <div class="forecast" id="forecast"></div>
 
-        <form class="search" id="searchForm">
-          <span class="search-pin">⌖</span>
-          <input id="cityInput" type="search" placeholder="Enter a city" aria-label="City name" autocomplete="off">
-          <button type="submit">Search</button>
-        </form>
-        <p class="status" id="status" role="status">Weather loads automatically</p>
+        <div class="location-control">
+          <button type="button" class="change-btn" id="changeLocationBtn">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2.2"/>
+            </svg>
+            <span>Change Location</span>
+          </button>
+
+          <form class="search" id="searchForm" hidden>
+            <input id="cityInput" type="search" placeholder="Enter a city..." aria-label="City name" autocomplete="off">
+            <button type="submit">Go</button>
+          </form>
+          <p class="status" id="status" role="status" hidden></p>
+        </div>
       </div>
     </section>
-    <footer>Forecast data: Open-Meteo</footer>
   </main>
   <script src="script.js"></script>
 </body>
